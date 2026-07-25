@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>John Udo - Portfolio</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cloudflare.com" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Target anchor for the scroll-to-top feature -->
+  <div id="top"></div>
+<!--Hidden checkbox that holds the Dark/Light state -->
+  <input type="checkbox" id="theme-switch" class="theme-checkbox">
+<!-- Wrapper that changes style based on the checkbox state above it -->
+  <div class="portfolio-wrapper">   
+    <header class="main-header">
+    <img src="logo.png" alt="My Logo" width="40" height="40">
+  </div>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <!--The Dark Mode Trigger Container -->
+    <div class="toggle-container">
+    <input type="checkbox" id="theme-switch" class="theme-checkbox">
+    <label for="theme-switch" class="theme-label">
+      <span class="moon-icon">🌙 Dark</span>
+      <span class="sun-icon">☀️ Light</span>
+    </label>
+   </div>   
+</header>
+    
+<main class="content-wrapper">
+    <section id="profile" class="hero-section animate-frame">
+      <h1>John Udo's E-Portfolio.</h1>
+    </section>  
+     <section id="about">
+       <img src="profile.jpg" alt="Profile Picture" width="150" height="150" style="border-radius: 50%;">
+       <h1>Hi, I'm a Web Developer</h1>
+       <p>Welcome to my vanilla HTML5 and modern CSS framework portfolio.</p>
+    </section>
+        
+        <!-- Skills Section with Visual Badges -->
+    <section id="skills">
+                <h2>My Tech Stack</h2>
+                <p>Technologies I specialize in:</p>
+                <div class="badge-container">
+                    <img src="https://shields.io" alt="HTML5">
+                    <img src="https://shields.io" alt="CSS3">
+                    <img src="https://shields.io" alt="JS">
+                    <img src="https://shields.io" alt="React">
+                </div>
+    </section>
+        
+    <!-- Case Studies Section -->
+    <!-- The Parent Grid Container -->
+    <section class="card-grid">
+       <h2>Look at My Project Case Studies</h2>
+    
+       <!-- Card 1: E-Commerce Redesign -->
+        <article class="case-study-card">
+          <div class="card-content">
+           <h3 class="card-title">Mobile E-Commerce Platform</h3>
+           <p class="card-description">A complete structural overhaul of a checkout funnel. Reduced friction, simplified forms, and optimized the mobile shopping cart experience.</p>
+           <span class="card-link-text">View Case Study &rarr;</span>
+          </div>
+        </article>
+    
+        <!-- Card 2: Fintech Branding -->
+    <article class="case-study-card">
+      <div class="card-content">
+        <h3 class="card-title">Fintech Startup Brand Ecosystem</h3>
+        <p class="card-description">Developing a cohesive visual asset strategy for a digital banking system. Created a modern logo toolkit, typography rules, and custom micro-illustrations.</p>
+        <span class="card-link-text">View Case Study &rarr;</span>
+      </div>
+    </article>
+
+    <!-- Card 3: Web Analytics App -->
+    <article class="case-study-card">
+      <div class="card-content">
+      <h3 class="card-title">Pure CSS Analytics Platform</h3>
+      <p class="card-description">Building a responsive data tracking layout engine. Crafted entirely without complex javascript libraries, emphasizing semantic markup performance.</p>
+      <span class="card-link-text">View Case Study &rarr;</span>
+      </div>
+    </article>
+
+    <!-- Card 4: Responsive Dashboard -->
+    <article class="case-study-card">   
+     <div class="card-content">
+       <h3 class="card-title">Executive Business Overview</h3>
+       <p class="card-description">A high-fidelity reporting terminal built for corporate stakeholders. Centralizes critical cross-department metrics into a clean executive snapshot.</p> 
+       <span class="card-link-text">View Case Study &rarr;</span>
+       <a href="assets/dashboard.html" target="_blank" class="btn-primary">View LiveDashboard.</a>  <!-- Link to the dashboard file in assets folder styled to become a button instead of a plain blue text link -->
+     </div>
+    </article>
+    </section>
+    <!-- Formspree Validated Contact Form -->
+    <section id="contact">
+       <h2>Contact Me</h2>
+      <form action="https://formspree.io" method="POST" class="contact-form">
+        <div class="form-group">
+        <label for="name">Name</label>
+        <input type="text" id=""name" name="name" required placeholder="John Doe">
+        </div>
+        <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" required placeholder="johndoe@example.com">
+        </div>
+        <div class="form-group">
+        <label for="message">Message</label>
+        <input type="hidden" name="_subject" value="New submission from your portfolio contact form!"> 
+        <textarea id="message" name="message" rows="5" required placeholder="Hi, let's collaborate on..."></textarea>
+        </div>
+        <button type="submit">Send Message</button>
+      </form>
+    <!--FLOATING NAVIGATION BACK BUTTON-->
+        <nav class="portfolio-nav">
+          <a href="index.html" class="back-btn">
+          <span class="back-arrow">←</span> Back to Home
+          </a>
+        </nav>
+       </section> 
+    </main>
+    <footer class="portfolio-footer">
+      <div class="footer-container">
+       <!-- Left side: Attribution copyright -->
+      <div class="footer-left">
+        <p class="copyright-text">&copy; 2026 John Udo. All rights reserved.Grafted with vanilla HTML and pure CSS</p>
+      </div>
+        <!-- Right side: Social Media text links (No external fonts needed) -->
+      <div class="footer-right">
+        <ul class="social-links">
+         <li>
+         <a href="https://github.com" target="_blank" rel="noopener" class="social-icon-link">
+         <span class="icon-symbol">💻</span> GitHub
+         <i class="fa-brands fa-github social-fa-icon"></i> GitHub
+         </a>
+         </li>
+         <li>
+         <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-icon-link">
+         <span class="icon-symbol">👔</span> LinkedIn
+         <i class="fa-brands fa-linkedin social-fa-icon"></i> LinkedIn
+         </a>
+         </li>
+         <li>
+          <a href="https://twitter.com" target="_blank" rel="noopener" class="social-icon-link">
+          <span class="icon-symbol">🐦</span> X / Twitter
+          <i class="fa-brands fa-twitter social-fa-icon"></i> X / Twitter
+          </a>
+          </li>
+          </ul>
+        </div>
+         </div>
+    </footer>
+ </body>              
+</html>
+
+
+
+
+
+
+
+
+

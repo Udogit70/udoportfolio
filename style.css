@@ -1,0 +1,363 @@
+css
+   
+   /*Core Properties & Theme Configuration*/
+:root {
+  /* Default Light Mode Token Values */
+  --bg-color: #ffffff;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+   --text-color: #1a1a1a;
+  
+   --card-bg: #ffffff;
+  --card-border: rgba(15, 23, 42, 0.08);
+  --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --card-shadow-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  
+  --accent-color: #2563eb; /* Clean Royal Blue */
+  --badge-bg: #f1f5f9;
+}
+
+/* Global Application Rules */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  margin: 0;
+  transition: background-color 0.4s ease, color 0.4s ease;
+ -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+ 
+h1, h2, h3, h4, h5, h6  {  
+    font-family: 'Inter', sans-serif;
+  font-weight: 700; /* Uses the boldest 700 weight we imported */
+  letter-spacing: -0.02em; /* Gives text a tighter, professional design look */
+}
+:has(#theme-switch:checked) .content-wrapper,
+:has(#theme-switch:checked) body {  /* Re-writing the CSS variable values when the theme switch checkbox is checked */ 
+   --bg-color: #0b0f19;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --text-color: #f5f5f5;
+  
+  --card-bg: #141b2d;
+  --card-border: rgba(248, 250, 252, 0.07);
+  --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+  --card-shadow-hover: 0 25px 30px -10px rgba(0, 0, 0, 0.5);
+  
+  --accent-color: #38bdf8; /* Neon Sky Blue */
+  --badge-bg: #1e293b;
+}
+ 
+/*Theme-checkbox hide code remains*/
+.theme-checkbox {
+  display: none;
+}
+
+/*HEADER NAVIGATION ARCHITECTURE*/
+.main-header {
+  display: flex;
+  justify-content: space-between; /* Pushes logo left, nav center, toggle right */
+  align-items: center;            /* Vertically centers all text and buttons */
+  padding: 20px 40px;
+  background-color: var(--card-bg);
+  border-bottom: 1px solid var(--card-border);
+  position: sticky;               /* Keeps nav pinned to top when scrolling */
+  top: 0;
+  z-index: 100;
+  transition: background-color 0.4s ease;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-muted);
+  margin: 0 15px;                 /* Adds healthy spacing between links */
+  font-weight: 500;
+  font-size: 15px;
+  font-size: 15px;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: var(--accent-color);    /* Highlights link on hover */
+}
+
+  /*This is the main container that holds all the cards in a responsive grid layout. It uses CSS Grid to automatically adjust the number of columns based on the available screen width, ensuring that each card maintains a minimum width of 320px while filling the remaining space evenly. The gap between cards is set to 32px, and the container is centered with a maximum width of 1200px and padding for spacing.*/
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 32px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 60px 24px;
+}
+ /*THE CARD COMPONENT ARCHITECTURE*/
+.case-study-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  box-shadow: var(--card-shadow);
+  overflow: hidden; /* Clips image corners inside card frame radius */
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+ 
+  /* Smoothly scales styles together on theme swap or user hover interaction */
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), 
+              box-shadow 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), 
+              background-color 0.4s ease, 
+              border-color 0.4s ease;
+
+  /* Entry animation */
+  animation: cardFadeEntrance 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* Card Hover Elevation Shift */
+.case-study-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--card-shadow-hover);
+}
+
+/*VISUAL IMAGE FRAME MANAGER*/
+.card-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 220px; /* Fixed display viewport height window for assets */
+  background-color: var(--badge-bg); /* Prevents blank flash before image loading finishes */
+  overflow: hidden;
+}
+
+.card-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Crops image proportionately to prevent squishing layout */
+  object-position: center;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Zooms into portfolio graphic slightly on mouseover container */
+.case-study-card:hover .card-hero-img {
+  transform: scale(1.05);
+}
+
+/*THE FLOATING PILL BADGE DESIGN*/
+.graphic-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 6px 14px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.75px;
+  border-radius: 30px;
+  background-color: var(--card-bg);
+  color: var(--text-main);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--card-border);
+}
+
+/* Specific Accent Colors for Badges */
+.badge-design { border-left: 3px solid #3b82f6; }
+.badge-brand { border-left: 3px solid #ec4899; }
+.badge-tech { border-left: 3px solid #10b981; }
+
+/*INTERIOR CARD CONTENT DETAILS*/
+.card-content {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1; /* Pushes links flush to the lower card margins uniformly */
+}
+
+.card-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 0 12px 0;
+  letter-spacing: -0.25px;
+}
+
+.card-description {
+  font-size: 15px;
+  color: var(--text-muted);
+  margin: 0 0 24px 0;
+  line-height: 1.6;
+}
+
+.card-link-text {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent-color);
+  margin-top: auto; /* Pin link text anchor layout strictly to lower margin */
+  transition: color 0.3s ease;
+}
+
+/* Styling the dashboard link to look like a professional button */
+.btn-primary {
+  /* Layout and Shape */
+  display: inline-block;       /* Allows padding and width rules to work */
+  padding: 12px 24px;          /* Vertical and horizontal spacing inside the button */
+  border-radius: 6px;          /* Gently rounds the corners */
+  
+  /* Colors and Typography */
+  background-color: #007bff;   /* A clean, professional blue color */
+  color: #ffffff;              /* Crisp white text color */
+font-family: sans-serif;     /* Clean, modern font style */
+  font-weight: 600;            /* Makes the text slightly bold */
+  text-decoration: none;       /* Removes the ugly default underline */
+  
+  /* Smooth Transition Effect */
+  transition: background-color 0.2s ease; /* Makes the hover effect smooth, not snappy */
+}
+
+/* What happens when the user hovers their mouse over the button */
+.btn-primary:hover {
+  background-color: #0056b3;   /* Shifts to a slightly darker blue */
+  cursor: pointer;             /* Changes the mouse cursor to a clicking hand */
+}
+
+/*  SYSTEM REVEAL STAGE KEYFRAMES*/
+@keyframes cardFadeEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+} 
+
+/* NAVIGATION / FLOATING BACK BUTTON DESIGN*/
+.portfolio-nav {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px 24px 0 24px;
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 10px 18px;
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 30px;
+  box-shadow: var(--card-shadow);
+  transition: transform 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.back-btn:hover {
+  color: var(--accent-color);
+  border-color: var(--accent-color);
+  transform: translateX(-4px); /* Subtle shift to emphasize "going back" */
+}
+
+.back-arrow {
+  font-size: 16px;
+  transition: transform 0.2s ease;
+}
+
+/* Specific Accent Border for the new Corporate Badge (Light Mode Default) */
+.badge-corp { 
+  border-left: 3px solid #8b5cf6; /* Vibrant Premium Purple */
+}
+
+/* Theme Switch integration: Dark Mode accent adjustments for Card 4 */
+#theme-switch:checked ~ .content-wrapper .badge-corp {
+  color: #c084fc; /* Smooth neon purple text for dark mode */
+  border-color: #c084fc;
+}
+
+   /*E-PORTFOLIO FOOTER SECTION*/
+.portfolio-footer {
+  width: 100%;
+  background-color: var(--card-bg);
+  border-top: 1px solid var(--card-border);
+  margin-top: 60px; /* Forces clear spacing below your cards grid */
+  transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap; /* Automatically stacks components vertical on mobile screens */
+  gap: 20px;
+}
+
+.copyright-text {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin: 0;
+}
+   /*SOCIAL MEDIA LINKS LAYOUT*/
+.social-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  gap: 24px;
+}
+
+.social-icon-link {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.2s ease;
+}
+/* Underline link text hover indicator micro-interaction */
+.social-icon-link:hover {
+  color: var(--accent-color);
+  text-decoration: underline;
+}
+.icon-symbol {
+  font-size: 16px;
+}
+
+/*MOBILE SCREEN RESPONSIVENESS ADAPTATIONS*/
+@media (max-width: 600px) {
+  .footer-container {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .social-links {
+    justify-content: center;
+    gap: 16px;
+  }
+}
+
+.social-fa-icon {
+  font-size: 18px; /* Scales the vector icon slightly larger than the text */
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Subtle upward bounce effect when hovering over individual social networks */
+.social-icon-link:hover .social-fa-icon {
+    transform: translateY(-2px);
+    color: var(--accent-color);
+}
