@@ -12,15 +12,12 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<!-- Target anchor for the scroll-to-top feature -->
-  <div id="top"></div>
 <!--Hidden checkbox that holds the Dark/Light state -->
   <input type="checkbox" id="theme-switch" class="theme-checkbox">
 <!-- Wrapper that changes style based on the checkbox state above it -->
-  <div class="portfolio-wrapper">   
+  <div class="content-wrapper">   
     <header class="main-header">
-    <img src="logo.png" alt="My Logo" width="40" height="40">
-  </div>
+       <img src="logo.png" alt="My Logo" width="40" height="40">
     <nav class="nav-links">
       <a href="#about">About</a>
       <a href="#skills">Skills</a>
@@ -29,15 +26,14 @@
     </nav>
     <!--The Dark Mode Trigger Container -->
     <div class="toggle-container">
-    <input type="checkbox" id="theme-switch" class="theme-checkbox">
-    <label for="theme-switch" class="theme-label">
+      <label for="theme-switch" class="theme-label">
       <span class="moon-icon">🌙 Dark</span>
       <span class="sun-icon">☀️ Light</span>
     </label>
    </div>   
 </header>
     
-<main class="content-wrapper">
+<main class="portfolio-wrapper">
     <section id="profile" class="hero-section animate-frame">
       <h1>John Udo's E-Portfolio.</h1>
     </section>  
@@ -47,7 +43,7 @@
        <p>Welcome to my vanilla HTML5 and modern CSS framework portfolio.</p>
     </section>
         
-        <!-- Skills Section with Visual Badges -->
+    <!-- Skills Section with Visual Badges -->
     <section id="skills">
                 <h2>My Tech Stack</h2>
                 <p>Technologies I specialize in:</p>
@@ -58,9 +54,9 @@
                     <img src="https://shields.io" alt="React">
                 </div>
     </section>
-        
-    <!-- Case Studies Section -->
-    <!-- The Parent Grid Container -->
+</main> 
+    ->
+    <!--Case Studies sections start with the Parent Grid Container -->
     <section class="card-grid">
        <h2>Look at My Project Case Studies</h2>
     
@@ -107,7 +103,7 @@
       <form action="https://formspree.io" method="POST" class="contact-form">
         <div class="form-group">
         <label for="name">Name</label>
-        <input type="text" id=""name" name="name" required placeholder="John Doe">
+        <input type="text" id="name" name="name" required placeholder="John Doe">
         </div>
         <div class="form-group">
         <label for="email">Email Address</label>
@@ -115,7 +111,7 @@
         </div>
         <div class="form-group">
         <label for="message">Message</label>
-        <input type="hidden" name="_subject" value="New submission from your portfolio contact form!"> 
+        <input type="hidden" name="subject" value="New submission from your portfolio contact form!"> 
         <textarea id="message" name="message" rows="5" required placeholder="Hi, let's collaborate on..."></textarea>
         </div>
         <button type="submit">Send Message</button>
@@ -127,7 +123,7 @@
           </a>
         </nav>
        </section> 
-    </main>
+    <!-- Footer Section -->
     <footer class="portfolio-footer">
       <div class="footer-container">
        <!-- Left side: Attribution copyright -->
@@ -137,7 +133,8 @@
         <!-- Right side: Social Media text links (No external fonts needed) -->
       <div class="footer-right">
         <ul class="social-links">
-         <li>
+  
+        <li>
          <a href="https://github.com" target="_blank" rel="noopener" class="social-icon-link">
          <span class="icon-symbol">💻</span> GitHub
          <i class="fa-brands fa-github social-fa-icon"></i> GitHub
@@ -155,10 +152,10 @@
           <i class="fa-brands fa-twitter social-fa-icon"></i> X / Twitter
           </a>
           </li>
-          </ul>
+        </ul>
         </div>
-         </div>
-    </footer>
+  </div>
+   </footer>
  </body>              
 </html>
 
